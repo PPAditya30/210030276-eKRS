@@ -21,7 +21,7 @@ header("location:crud_matakuliah.php");
 <div class="container mt-5">
 
 <h3>Tambah Mata Kuliah</h3>
-
+<!-- Form Tambah Matakuliah -->
 <form method="POST">
 
 <label>Kode Mata Kuliah</label>

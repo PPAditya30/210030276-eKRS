@@ -1,26 +1,49 @@
 <?php
+
+// Menghubungkan file ini dengan koneksi database
 include "../config/koneksi.php";
 
+/*
+Mengecek apakah tombol login ditekan
+isset() digunakan untuk memastikan form sudah dikirim
+*/
 if(isset($_POST['login'])){
 
-$nim = $_POST['nim'];
-$password = $_POST['password'];
+    // Mengambil data yang diinputkan oleh user pada form login
+    $nim = $_POST['nim'];
+    $password = $_POST['password'];
 
-$query = mysqli_query($conn,
-"SELECT * FROM mahasiswa WHERE nim='$nim' AND password='$password'");
+    /*
+    Query untuk mengecek apakah NIM dan password
+    sesuai dengan data yang ada di tabel mahasiswa
+    */
+    $query = mysqli_query($conn,
+    "SELECT * FROM mahasiswa WHERE nim='$nim' AND password='$password'");
 
-$data = mysqli_fetch_assoc($query);
+    // Mengambil hasil query dari database
+    $data = mysqli_fetch_assoc($query);
 
-if($data){
+    /*
+    Jika data ditemukan maka login berhasil
+    dan user akan diarahkan ke halaman dashboard
+    */
+    if($data){
 
-session_start();
-$_SESSION['id']=$data['id'];
+        // Memulai session untuk menyimpan data login
+        session_start();
 
-header("location:dashboard.php");
+        // Menyimpan ID mahasiswa ke dalam session
+        $_SESSION['id']=$data['id'];
 
-}else{
-echo "<script>alert('Login gagal')</script>";
-}
+        // Mengarahkan user ke halaman dashboard
+        header("location:dashboard.php");
+
+    }else{
+
+        // Jika data tidak ditemukan maka login gagal
+        echo "<script>alert('Login gagal')</script>";
+
+    }
 
 }
 ?>
@@ -35,6 +58,7 @@ echo "<script>alert('Login gagal')</script>";
 <h3 class="text-center mb-4">E-KRS</h3>
 <h5 class="text-center">Silakan Login</h5>
 
+<!-- Form Login -->
 <form method="POST">
 
 <input class="form-control mb-3" name="nim" placeholder="Masukkan NIM">
